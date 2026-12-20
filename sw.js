@@ -1,6 +1,6 @@
 importScripts('./asset-list.js');
 importScripts('./reminder-worker.js');
-const CACHE='eierbuch-shell-v7b';
+const CACHE='eierbuch-shell-v7c';
 const SHELL=['./','./index.html','./asset-list.js','./bootstrap.js','./reminder-worker.js',...Object.values(globalThis.APP_PARTS).flat().map(n=>'./'+n),'./manifest.webmanifest','./icon.svg','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(SHELL)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim()))});
